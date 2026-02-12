@@ -2,7 +2,6 @@
 
 A modern, real-time cryptocurrency news aggregator with sentiment analysis built with React.js, Chart.js, and NewsData.io API. This project demonstrates how to build a production-grade news tracking application with data visualization and sentiment analysis.
 
-![Crypto News Tracker](./screenshots/dashboard.png)
 <img width="1844" height="961" alt="image (4)" src="https://github.com/user-attachments/assets/2764a401-473c-47b9-bae9-ae3d299bb857" />
 <img width="1428" height="835" alt="image (5)" src="https://github.com/user-attachments/assets/99f6114f-cb66-431f-b8e4-ce96b3375a89" />
 
