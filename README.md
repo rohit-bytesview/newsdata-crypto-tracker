@@ -3,6 +3,10 @@
 A modern, real-time cryptocurrency news aggregator with sentiment analysis built with React.js, Chart.js, and NewsData.io API. This project demonstrates how to build a production-grade news tracking application with data visualization and sentiment analysis.
 
 ![Crypto News Tracker](./screenshots/dashboard.png)
+<img width="1844" height="961" alt="image (4)" src="https://github.com/user-attachments/assets/2764a401-473c-47b9-bae9-ae3d299bb857" />
+<img width="1428" height="835" alt="image (5)" src="https://github.com/user-attachments/assets/99f6114f-cb66-431f-b8e4-ce96b3375a89" />
+
+
 
 ## ✨ Features
 
@@ -70,42 +74,6 @@ yarn start
 
 The app will open at [http://localhost:3000](http://localhost:3000)
 
-## 📁 Project Structure
-
-```
-newsdata-crypto-tracker/
-├── public/
-│   ├── index.html
-│   └── manifest.json
-├── src/
-│   ├── components/
-│   │   ├── Header.js              # Header with refresh button
-│   │   ├── Header.css
-│   │   ├── StatsCards.js          # Sentiment statistics cards
-│   │   ├── StatsCards.css
-│   │   ├── SentimentChart.js      # Doughnut chart for sentiment
-│   │   ├── TimelineChart.js       # Line chart for timeline
-│   │   ├── TrendingTopics.js      # Trending crypto topics
-│   │   ├── TrendingTopics.css
-│   │   ├── Filters.js             # News filtering component
-│   │   ├── Filters.css
-│   │   ├── NewsGrid.js            # Grid layout for news
-│   │   ├── NewsGrid.css
-│   │   ├── NewsCard.js            # Individual news card
-│   │   └── NewsCard.css
-│   ├── services/
-│   │   └── api.js                 # NewsData.io API integration
-│   ├── utils/
-│   │   └── sentiment.js           # Sentiment analysis logic
-│   ├── App.js                     # Main application component
-│   ├── App.css
-│   ├── index.js                   # Application entry point
-│   └── index.css
-├── .env.example                   # Environment variables template
-├── .gitignore
-├── package.json
-└── README.md
-```
 
 ## 🎯 Key Components
 
@@ -119,24 +87,13 @@ import { fetchCryptoNews } from './services/api';
 const data = await fetchCryptoNews();
 ```
 
-### 2. Sentiment Analysis (`src/utils/sentiment.js`)
-
-Analyzes news sentiment using keyword matching:
-
-```javascript
-import { analyzeSentiment } from './utils/sentiment';
-
-const sentiment = analyzeSentiment(newsText);
-// Returns: { type: 'positive', score: 0.8, confidence: 0.9 }
-```
-
-### 3. Charts (`SentimentChart.js`, `TimelineChart.js`)
+### 2. Charts (`SentimentChart.js`, `TimelineChart.js`)
 
 Visualizations powered by Chart.js:
 - Doughnut chart for sentiment distribution
 - Line chart for sentiment over time
 
-### 4. News Display (`NewsCard.js`)
+### 3. News Display (`NewsCard.js`)
 
 Beautiful news cards with:
 - Article image
@@ -218,44 +175,14 @@ yarn build
 
 This creates an optimized production build in the `build/` folder.
 
-## 📱 Responsive Design
-
-The app is fully responsive and works on:
-- Desktop (1920px and above)
-- Laptop (1366px - 1920px)
-- Tablet (768px - 1366px)
-- Mobile (320px - 768px)
-
-## 🎓 Learning Outcomes
-
-This project teaches:
-
-1. **React Hooks**: useState, useEffect for state management
-2. **API Integration**: Fetching and handling external data
-3. **Chart.js**: Creating interactive data visualizations
-4. **Sentiment Analysis**: Text processing and keyword matching
-5. **Responsive Design**: CSS Grid, Flexbox, media queries
-6. **Error Handling**: Graceful error management and user feedback
-7. **Performance**: Lazy loading, memoization, optimized rendering
-8. **Modern JavaScript**: ES6+, async/await, destructuring
-
 ## 🤝 Contributing
 
 Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
 
 ## 📝 Common Issues & Solutions
 
 ### Issue: API Key Error
 **Solution**: Make sure you've created a `.env` file and added your API key
-
-### Issue: CORS Error
-**Solution**: Use the NewsData.io API key, not a different domain
 
 ### Issue: No News Displayed
 **Solution**: Check browser console for errors and verify API key is valid
