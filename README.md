@@ -1,6 +1,12 @@
 # 📈 Crypto News Tracker
 
-A modern, real-time cryptocurrency news aggregator with sentiment analysis built with React.js, Chart.js, and NewsData.io API. This project demonstrates how to build a production-grade news tracking application with data visualization and sentiment analysis.
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![Powered by NewsData.io](https://img.shields.io/badge/Powered%20by-NewsData.io-4f46e5)
+
+A modern, real-time cryptocurrency news aggregator with sentiment analysis built with React.js, Chart.js, and the [NewsData.io](https://newsdata.io/crypto-news-api?utm_source=github&utm_medium=readme&utm_campaign=crypto-tracker) Crypto News API. This project demonstrates how to build a production-grade news tracking application with data visualization and sentiment analysis.
+
+> **🔑 Get started in seconds — [grab a free NewsData.io API key](https://newsdata.io/register?utm_source=github&utm_medium=readme&utm_campaign=crypto-tracker).** The free tier gives you **200 API credits/day with no credit card required**, and is the only News API with built-in **coin tracking** across **200+ countries and 89 languages**.
 
 <img width="1844" height="961" alt="image (4)" src="https://github.com/user-attachments/assets/2764a401-473c-47b9-bae9-ae3d299bb857" />
 <img width="1428" height="835" alt="image (5)" src="https://github.com/user-attachments/assets/99f6114f-cb66-431f-b8e4-ce96b3375a89" />
@@ -28,14 +34,14 @@ A modern, real-time cryptocurrency news aggregator with sentiment analysis built
 
 - Node.js (v14 or higher)
 - npm or yarn
-- NewsData.io API key ([Get one here](https://newsdata.io/register))
+- NewsData.io API key ([Get one free here](https://newsdata.io/register?utm_source=github&utm_medium=readme&utm_campaign=crypto-tracker))
 
 ## 🛠️ Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/newdata-io/newsdata-crypto-tracker.git
+git clone https://github.com/newsdata-io/newsdata-crypto-tracker.git
 cd newsdata-crypto-tracker
 ```
 
