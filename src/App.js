@@ -18,7 +18,8 @@ function App() {
   const [filter, setFilter] = useState({
     query: '',
     coins: [], // Array of selected coin keys
-    sentiment: 'all'
+    sentiment: 'all',
+    country: '' // Country code, '' = all countries
   });
   const [stats, setStats] = useState({
     total: 0,
@@ -39,15 +40,16 @@ function App() {
     loadNews();
   }, []);
 
-  const loadNews = async (showLoading = true, pageToken = null, append = false) => {
+  const loadNews = async (showLoading = true, pageToken = null, append = false, activeFilter = filter) => {
     try {
       if (showLoading) setLoading(true);
       setError(null);
 
       const params = {
         page: pageToken,
-        coins: filter.coins.length > 0 ? filter.coins : undefined,
-        q: filter.query || undefined
+        coins: activeFilter.coins.length > 0 ? activeFilter.coins : undefined,
+        q: activeFilter.query || undefined,
+        country: activeFilter.country || undefined
       };
 
       const data = await fetchCryptoNews(params);
@@ -133,7 +135,7 @@ function App() {
     setFilter(newFilter);
     setPagination({ nextPage: null, totalResults: 0, currentPage: 1 });
     setAllNews([]);
-    loadNews();
+    loadNews(true, null, false, newFilter);
   };
 
   return (

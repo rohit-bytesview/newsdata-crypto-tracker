@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './Filters.css';
-import { CRYPTO_COINS } from '../services/api';
+import { CRYPTO_COINS, COUNTRIES } from '../services/api';
 
 const Filters = ({ filter, setFilter, onApplyFilters }) => {
   const [localFilter, setLocalFilter] = useState(filter);
@@ -13,6 +13,11 @@ const Filters = ({ filter, setFilter, onApplyFilters }) => {
 
   // Popular coins to show by default
   const popularCoins = ['btc', 'eth', 'bnb', 'sol', 'ada', 'xrp', 'doge', 'dot', 'matic', 'link'];
+
+  // Country options sorted by display name
+  const countryOptions = Object.entries(COUNTRIES)
+    .map(([key, value]) => ({ key, value }))
+    .sort((a, b) => a.value.localeCompare(b.value));
 
   const filteredCoinOptions = searchCoin
     ? coinOptions.filter(coin =>
@@ -27,6 +32,10 @@ const Filters = ({ filter, setFilter, onApplyFilters }) => {
 
   const handleSentimentChange = (e) => {
     setLocalFilter({ ...localFilter, sentiment: e.target.value });
+  };
+
+  const handleCountryChange = (e) => {
+    setLocalFilter({ ...localFilter, country: e.target.value });
   };
 
   const handleCoinToggle = (coinKey) => {
@@ -60,7 +69,7 @@ const Filters = ({ filter, setFilter, onApplyFilters }) => {
   };
 
   const clearAllFilters = () => {
-    const emptyFilter = { query: '', coins: [], sentiment: 'all' };
+    const emptyFilter = { query: '', coins: [], sentiment: 'all', country: '' };
     setLocalFilter(emptyFilter);
     setFilter(emptyFilter);
     setSearchCoin('');
@@ -69,7 +78,7 @@ const Filters = ({ filter, setFilter, onApplyFilters }) => {
     }
   };
 
-  const hasActiveFilters = localFilter.query || localFilter.coins?.length > 0 || localFilter.sentiment !== 'all';
+  const hasActiveFilters = localFilter.query || localFilter.coins?.length > 0 || localFilter.sentiment !== 'all' || localFilter.country;
   const selectedCoins = localFilter.coins || [];
 
   return (
@@ -115,6 +124,22 @@ const Filters = ({ filter, setFilter, onApplyFilters }) => {
             <option value="positive">📈 Positive</option>
             <option value="neutral">➖ Neutral</option>
             <option value="negative">📉 Negative</option>
+          </select>
+        </div>
+
+        {/* Country Filter */}
+        <div className="filter-group">
+          <label htmlFor="country">🌍 Country</label>
+          <select
+            id="country"
+            value={localFilter.country || ''}
+            onChange={handleCountryChange}
+            className="filter-select"
+          >
+            <option value="">All Countries</option>
+            {countryOptions.map(({ key, value }) => (
+              <option key={key} value={key}>{value}</option>
+            ))}
           </select>
         </div>
 

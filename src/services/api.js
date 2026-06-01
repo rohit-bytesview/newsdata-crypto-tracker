@@ -243,12 +243,57 @@ export const CRYPTO_COINS = {
   "zora": "Zora"
 };
 
+// Supported countries for the `country` filter (ISO 3166-1 alpha-2 codes).
+// NewsData.io covers 200+ countries; this is a curated subset for the demo UI.
+export const COUNTRIES = {
+  "us": "United States",
+  "gb": "United Kingdom",
+  "in": "India",
+  "au": "Australia",
+  "ca": "Canada",
+  "de": "Germany",
+  "fr": "France",
+  "jp": "Japan",
+  "cn": "China",
+  "sg": "Singapore",
+  "ae": "United Arab Emirates",
+  "br": "Brazil",
+  "kr": "South Korea",
+  "ru": "Russia",
+  "za": "South Africa",
+  "ng": "Nigeria",
+  "it": "Italy",
+  "es": "Spain",
+  "nl": "Netherlands",
+  "ch": "Switzerland",
+  "hk": "Hong Kong",
+  "id": "Indonesia",
+  "mx": "Mexico",
+  "tr": "Turkey",
+  "sa": "Saudi Arabia",
+  "se": "Sweden",
+  "pl": "Poland",
+  "th": "Thailand",
+  "vn": "Vietnam",
+  "ph": "Philippines",
+  "my": "Malaysia",
+  "ar": "Argentina",
+  "ie": "Ireland",
+  "nz": "New Zealand",
+  "pt": "Portugal",
+  "il": "Israel",
+  "eg": "Egypt",
+  "pk": "Pakistan",
+  "ua": "Ukraine"
+};
+
 /**
  * Fetch cryptocurrency news from NewsData.io
  * @param {Object} params - Query parameters
  * @param {string} params.page - Next page token
  * @param {Array<string>} params.coins - Array of coin keys (max 5)
  * @param {string} params.q - Search query
+ * @param {string} params.country - Country code to filter by (e.g. 'us')
  * @returns {Promise} News data
  */
 export const fetchCryptoNews = async (params = {}) => {
@@ -266,6 +311,11 @@ export const fetchCryptoNews = async (params = {}) => {
     // Add coins if provided (max 5, comma-separated)
     if (params.coins && params.coins.length > 0) {
       queryParams.coin = params.coins.slice(0, 5).join(',');
+    }
+
+    // Add country filter if provided
+    if (params.country) {
+      queryParams.country = params.country;
     }
 
     // Add pagination token if provided
